@@ -4,9 +4,8 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "RepoPilot | Navigate Open Source Repositories in Minutes",
-  description:
-    "RepoPilot helps developers understand, navigate, and contribute to GitHub repositories faster.",
+  title: "Repo OS | Find Your Place in Open Source",
+  description: "Repo OS helps developers understand unfamiliar repositories and discover meaningful places to contribute.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
