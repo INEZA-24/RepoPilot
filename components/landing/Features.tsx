@@ -1,34 +1,27 @@
 const features = [
-  ["Repository context", "Metadata, languages, README previews, and open issues remain the core Phase 1 dashboard."],
-  ["Contribution entry points", "Phase 2A adds optional Nemotron recommendations after the user asks for them."],
-  ["Verified evidence", "Issue numbers, issue URLs, and file paths are checked before results are shown."],
-  ["Fallback ready", "A deterministic heuristic fallback keeps the dashboard useful if AI output is unavailable."],
+  ["Understand", "Get the repository context that matters: project metadata, languages, README signals, and the issues shaping active work."],
+  ["Discover", "Surface contribution opportunities from the repository instead of asking you to manually hunt across every page and file."],
+  ["Match", "Use your skills and contribution preferences to turn repository evidence into practical Contribution Missions."],
 ];
-
-function Icon() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 3l7 4v6c0 4-2.8 6.8-7 8-4.2-1.2-7-4-7-8V7l7-4z" stroke="currentColor" strokeWidth="1.7" />
-      <path d="M8.5 12l2.2 2.2 4.8-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 export function Features() {
   return (
-    <section className="section-block container">
-      <div style={{ maxWidth: 720, marginBottom: 20 }}>
-        <h2 className="section-heading">Built for honest contributor orientation.</h2>
-        <p className="muted">RepoPilot surfaces what exists in the repository without inventing scores, chats, or unsupported automation.</p>
-      </div>
-      <div className="feature-grid">
-        {features.map(([feature, description]) => (
-          <article className="elevated-card" key={feature} style={{ padding: 24 }}>
-            <div style={{ color: "var(--accent-2)", marginBottom: 14 }}><Icon /></div>
-            <h3>{feature}</h3>
-            <p className="muted" style={{ lineHeight: 1.65 }}>{description}</p>
-          </article>
-        ))}
+    <section className="section-block feature-section" id="product">
+      <div className="container">
+        <div className="section-intro">
+          <p className="eyebrow">A CLEARER WAY IN</p>
+          <h2 className="section-heading">Less repository wandering. More meaningful contribution.</h2>
+          <p className="section-copy">Repo OS brings the context around a project into one guided flow, so you can spend less time figuring out where everything is and more time deciding what to do next.</p>
+        </div>
+        <div className="feature-grid feature-grid--three">
+          {features.map(([feature, description], index) => (
+            <article className="feature-card" key={feature}>
+              <span className="feature-number">0{index + 1}</span>
+              <h3>{feature}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

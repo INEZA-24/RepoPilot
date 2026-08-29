@@ -1,34 +1,25 @@
+import Link from "next/link";
+
 export function Hero() {
   return (
-    <section className="hero container">
-      <div className="hero-grid">
-        <div>
-          <span className="badge">Navigate any open source repository in minutes</span>
-          <h1 className="page-heading">Contributor onboarding for public GitHub repositories.</h1>
+    <section className="hero">
+      <div className="container hero-grid">
+        <div className="hero-content">
+          <p className="eyebrow">Open source, made navigable</p>
+          <h1 className="display-heading">Every contribution starts with finding where you belong.</h1>
           <p className="hero-copy">
-            Paste a repository URL to review metadata, languages, README context, open issues, and optional NVIDIA
-            Nemotron contribution entry points grounded in verified repository evidence.
+            Repo OS helps new and growing developers understand unfamiliar repositories, see what is actually happening inside them, and find a realistic place to begin.
           </p>
-          <form id="analyze-repository" action="/analyze" className="hero-form">
-            <label className="form-field" style={{ flex: "1 1 360px" }}>
-              <span className="field-label">GitHub repository URL</span>
-              <input className="input" aria-label="GitHub repository URL" name="repo" placeholder="https://github.com/vercel/next.js" />
-            </label>
-            <button className="btn btn-primary" style={{ alignSelf: "end" }}>Analyze repository</button>
-          </form>
-          <div className="action-toolbar" style={{ justifyContent: "flex-start", marginTop: 14 }}>
-            <a className="btn btn-secondary" href="https://github.com/INEZA-24/RepoPilot" target="_blank" rel="noreferrer" aria-label="View RepoPilot source on GitHub">
-              View source on GitHub
-            </a>
+          <div className="hero-actions">
+            <Link className="btn btn-primary" href="/analyze">Explore a repository <span aria-hidden="true">→</span></Link>
+            <a className="btn btn-secondary" href="https://github.com/INEZA-24/RepoPilot" target="_blank" rel="noreferrer">View the project <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="hero-trust" aria-label="Product highlights">
+            <span>Public repositories</span><span>Repository evidence</span><span>Built for contributors</span>
           </div>
         </div>
-        <div className="window-card" aria-hidden="true">
-          <div className="window-top"><span className="dot" style={{ background: "#ef4444" }} /><span className="dot" style={{ background: "#f59e0b" }} /><span className="dot" style={{ background: "#22c55e" }} /></div>
-          <div style={{ padding: 22, display: "grid", gap: 12 }}>
-            <span className="chip">Public repository</span>
-            <strong style={{ fontSize: 26, letterSpacing: "-.04em" }}>owner/project</strong>
-            <p className="muted" style={{ margin: 0 }}>Metadata, README, issues, and verified contribution entry points.</p>
-          </div>
+        <div className="hero-photo" role="img" aria-label="Developer learning and working on a laptop">
+          <div className="hero-photo__caption">A clearer starting point for your open-source journey.</div>
         </div>
       </div>
     </section>
