@@ -80,7 +80,7 @@ export function Hero() {
               <div className="hero-image-frame">
                 <Image
                   src="/hero.jpg"
-                  alt="Developer analyzing software architecture notes in natural light"
+                  alt="Young software developer exploring code in a modern workspace"
                   fill
                   priority
                   sizes="(max-width: 900px) 100vw, 45vw"
