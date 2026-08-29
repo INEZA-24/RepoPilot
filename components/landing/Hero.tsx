@@ -87,10 +87,6 @@ export function Hero() {
                   className="hero-image"
                 />
               </div>
-              <div className="hero-image-meta">
-                <span>ARCHITECTURAL CONTEXT · ONBOARDING</span>
-                <span>FIG. 01</span>
-              </div>
             </div>
           </div>
         </div>
