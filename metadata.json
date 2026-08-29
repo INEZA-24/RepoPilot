@@ -1,0 +1,6 @@
+{
+  "name": "Repo OS",
+  "description": "Understand unfamiliar open source codebases and discover realistic places to contribute.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,15 +1,19 @@
-import { DemoPreview } from "@/components/landing/DemoPreview";
-import { Features } from "@/components/landing/Features";
+import { FinalCTA } from "@/components/landing/FinalCTA";
 import { Hero } from "@/components/landing/Hero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
+import { HowRepoOSHelps } from "@/components/landing/HowRepoOSHelps";
+import { ProblemSection } from "@/components/landing/ProblemSection";
+import { RealCapabilities } from "@/components/landing/RealCapabilities";
 
 export default function MarketingPage() {
   return (
-    <main className="site-main">
+    <main className="site-main" id="landing-page">
       <Hero />
-      <Features />
+      <ProblemSection />
+      <HowRepoOSHelps />
+      <RealCapabilities />
       <HowItWorks />
-      <DemoPreview />
+      <FinalCTA />
     </main>
   );
 }

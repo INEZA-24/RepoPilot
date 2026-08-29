@@ -4,9 +4,14 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "RepoPilot | Navigate Open Source Repositories in Minutes",
+  title: "Repo OS | Understand Codebases & Find Where to Contribute",
   description:
-    "RepoPilot helps developers understand, navigate, and contribute to GitHub repositories faster.",
+    "Repo OS helps developers explore unfamiliar open-source repositories, understand how they are structured, and discover realistic places to begin contributing.",
+  openGraph: {
+    title: "Repo OS | Understand Codebases & Find Where to Contribute",
+    description:
+      "Repo OS helps developers explore unfamiliar open-source repositories, understand how they are structured, and discover realistic places to begin contributing.",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { buildHeuristicFallback } from "@/lib/ai/fallback";
+import { generateEntryPointsAI } from "@/lib/ai/generateMissions";
 import { mergeLimitations, repositoryTreeLimitations } from "@/lib/ai/limitations";
-import { normalizeNemotronMetadata } from "@/lib/ai/metadata";
-import { generateEntryPointsWithNvidia, NVIDIA_MODEL_FALLBACK, NvidiaProviderError } from "@/lib/ai/nvidia";
+import { normalizeAIMetadata } from "@/lib/ai/metadata";
 import { buildEntryPointPrompt } from "@/lib/ai/prompt";
 import { verifyAIEntryPointAnalysis } from "@/lib/ai/verify";
 import { getContributorDocuments, getProjectManifest } from "@/lib/github/getContentFile";
@@ -94,23 +94,19 @@ export async function POST(request: Request) {
     });
 
     try {
-      const ai = await generateEntryPointsWithNvidia(prompt);
-      const normalized = normalizeNemotronMetadata(
-        ai,
-        repository,
-        process.env.NVIDIA_MODEL || NVIDIA_MODEL_FALLBACK,
-      );
+      const { analysis: ai, provider, model } = await generateEntryPointsAI(prompt);
+      const normalized = normalizeAIMetadata(ai, repository, model, provider);
       const verified = verifyAIEntryPointAnalysis(normalized, candidates, paths);
 
       return NextResponse.json({
         ...verified,
         limitations: mergeLimitations(verified.limitations, repositoryTreeLimitations(treeResult)),
       });
-    } catch (error) {
+    } catch {
       const fallback = buildHeuristicFallback(
         repository,
         candidates,
-        process.env.NVIDIA_MODEL || "heuristic",
+        "heuristic-engine",
         profile,
       );
       const verified = verifyAIEntryPointAnalysis(fallback, candidates, paths);
@@ -121,10 +117,9 @@ export async function POST(request: Request) {
           limitations: mergeLimitations(
             verified.limitations,
             repositoryTreeLimitations(treeResult),
-            [error instanceof Error ? error.message : "AI generation failed."],
           ),
         },
-        { status: error instanceof NvidiaProviderError && error.status === 429 ? 429 : 200 },
+        { status: 200 },
       );
     }
   } catch (error) {

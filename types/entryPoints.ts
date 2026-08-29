@@ -27,7 +27,7 @@ export type AIEntryPointAnalysis = {
   repository: string;
   generatedAt: string;
   model: string;
-  source: "nemotron" | "heuristic-fallback";
+  source: "nemotron" | "gemini" | "heuristic-fallback";
   recommendations: EntryPointRecommendation[];
   limitations: string[];
 };
@@ -80,7 +80,7 @@ export const aiEntryPointAnalysisSchema = {
       !isString(value.repository) ||
       !isString(value.generatedAt) ||
       !isString(value.model) ||
-      !["nemotron", "heuristic-fallback"].includes(value.source) ||
+      !["nemotron", "gemini", "heuristic-fallback"].includes(value.source) ||
       !Array.isArray(value.recommendations)
     ) {
       throw new Error("Invalid AI analysis");

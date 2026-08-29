@@ -10,11 +10,19 @@ import { parseRepoUrl } from "@/lib/utils/parseRepoUrl";
 
 function DashboardActions() {
   return (
-    <div className="action-toolbar" aria-label="Repository analysis actions">
-      <div className="breadcrumb"><Link href="/">Home</Link><span>/</span><span>Repository analysis</span></div>
-      <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-        <Link className="btn btn-ghost" href="/">Back home</Link>
-        <Link className="btn btn-secondary" href="/#analyze-repository">Analyze another repository</Link>
+    <div className="action-toolbar" aria-label="Repository analysis actions" id="dashboard-actions-toolbar">
+      <div className="breadcrumb" id="dashboard-breadcrumb">
+        <Link href="/">Home</Link>
+        <span>/</span>
+        <span style={{ color: "var(--text)" }}>Repository Analysis</span>
+      </div>
+      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+        <Link className="btn btn-ghost" href="/" id="action-back-home">
+          ← Back home
+        </Link>
+        <Link className="btn btn-secondary" href="/#analyze-repository" id="action-analyze-another">
+          Analyze another repository
+        </Link>
       </div>
     </div>
   );
@@ -25,12 +33,31 @@ export default async function AnalyzePage({ searchParams }: { searchParams: Prom
 
   if (!repoUrl) {
     return (
-      <main className="site-main container" style={{ padding: "48px 0 80px" }}>
+      <main className="site-main container" style={{ padding: "64px 0 88px" }} id="analyze-empty-state">
         <DashboardActions />
-        <div className="elevated-card" style={{ padding: 32 }}>
-          <h1 className="section-heading">Paste a GitHub repository URL to begin.</h1>
-          <p className="muted">Start from the landing-page repository form to build a contributor dashboard.</p>
-          <Link className="btn btn-primary" href="/#analyze-repository">Analyze repository</Link>
+        <div className="card" style={{ padding: 40 }}>
+          <span className="eyebrow">REPOSITORY SELECTION</span>
+          <h1 className="headline-section" style={{ marginTop: 8, marginBottom: 12 }}>
+            Paste a GitHub repository URL to begin.
+          </h1>
+          <p style={{ color: "var(--text-secondary)", marginBottom: 28, maxWidth: 640 }}>
+            Enter any public GitHub repository to extract structural metadata, tech stack breakdown, recent issues, and guided contribution missions.
+          </p>
+          <form action="/analyze" method="GET" style={{ maxWidth: 600 }}>
+            <div className="input-group">
+              <input
+                type="text"
+                name="repo"
+                className="input-editorial"
+                placeholder="https://github.com/owner/repository"
+                aria-label="GitHub repository URL"
+                required
+              />
+              <button type="submit" className="btn btn-primary">
+                Explore repository →
+              </button>
+            </div>
+          </form>
         </div>
       </main>
     );
@@ -42,27 +69,36 @@ export default async function AnalyzePage({ searchParams }: { searchParams: Prom
     analysis = await analyzeRepository(owner, repo);
   } catch (error) {
     return (
-      <main className="container" style={{ padding: "80px 0" }}>
-        <div className="card" style={{ padding: 32 }}>
-          <h1>We could not analyze that repository.</h1>
-          <p style={{ color: "var(--muted)" }}>{error instanceof Error ? error.message : "Check the URL, repository visibility, network connection, or GitHub rate limit."}</p>
-          <Link href="/" style={{ color: "var(--accent-2)", fontWeight: 700 }}>Try another repository →</Link>
+      <main className="container" style={{ padding: "80px 0" }} id="analyze-error-state">
+        <div className="card" style={{ padding: 40 }}>
+          <span className="eyebrow" style={{ color: "#D18D8D" }}>ANALYSIS ERROR</span>
+          <h1 className="headline-section" style={{ marginTop: 8, marginBottom: 12 }}>
+            We could not analyze that repository.
+          </h1>
+          <p style={{ color: "var(--text-secondary)", marginBottom: 24, maxWidth: 600 }}>
+            {error instanceof Error
+              ? error.message
+              : "Please check the URL format, ensure the repository is public, and verify network connectivity or GitHub rate limits."}
+          </p>
+          <Link href="/" className="btn btn-primary">
+            Try another repository →
+          </Link>
         </div>
       </main>
     );
   }
 
   return (
-    <main className="site-main container" style={{ padding: "32px 0 80px" }}>
+    <main className="site-main container" style={{ padding: "40px 0 96px" }} id="analyze-dashboard">
       <DashboardActions />
       <RepoHeader repository={analysis.repository} />
       <AIEntryPointsCard repoUrl={repoUrl} />
-      <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16, marginTop: 16 }}>
-        <div style={{ display: "grid", gap: 16 }}>
+      <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 20, marginTop: 24 }}>
+        <div style={{ display: "grid", gap: 20 }}>
           <OverviewCard repository={analysis.repository} />
           <TechStackCard languages={analysis.languages} />
         </div>
-        <div style={{ display: "grid", gap: 16 }}>
+        <div style={{ display: "grid", gap: 20 }}>
           <ReadmeCard readme={analysis.readme} />
           <IssuesCard issues={analysis.issues} />
         </div>

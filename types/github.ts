@@ -13,6 +13,7 @@ export type RepositoryMetadata = {
   stargazers_count: number;
   forks_count: number;
   open_issues_count: number;
+  open_prs_count?: number;
   default_branch: string;
   license: { name: string; spdx_id: string } | null;
   pushed_at: string;
