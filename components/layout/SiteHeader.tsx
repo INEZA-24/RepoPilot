@@ -12,8 +12,8 @@ export function SiteHeader() {
           <span>Repo OS</span>
         </Link>
         <nav className="site-nav" aria-label="Primary navigation">
-          <a className="nav-link" href="/#how-it-works">How it works</a>
-          <a className="nav-link" href="/#challenge">The challenge</a>
+          <Link className="nav-link" href="/#how-it-works">How it works</Link>
+          <Link className="nav-link" href="/#challenge">The challenge</Link>
           <a className="nav-link" href="https://github.com/INEZA-24/RepoPilot" target="_blank" rel="noreferrer">GitHub</a>
           <Link className="btn btn-primary" href="/analyze">Explore repository <span aria-hidden="true">→</span></Link>
         </nav>
