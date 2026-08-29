@@ -10,7 +10,7 @@ export function SiteFooter() {
         </div>
         <nav className="site-footer__links" aria-label="Footer navigation">
           <Link href="/">Home</Link>
-          <a href="/#how-it-works">How it works</a>
+          <Link href="/#how-it-works">How it works</Link>
           <Link href="/about">About</Link>
           <a href="https://github.com/INEZA-24/RepoPilot" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
