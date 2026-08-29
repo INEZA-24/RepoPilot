@@ -24,7 +24,7 @@ export function HowRepoOSHelps() {
                 Instantly inspect repository metadata, active license status, primary languages, tech stack distribution, and README excerpts without cloning gigabytes of source code.
               </p>
             </div>
-            <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border)", fontSize: 12, color: "var(--accent-blue-light)", fontWeight: 700, letterSpacing: "0.05em" }}>
+            <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border)", fontSize: 12, color: "var(--accent-cyan)", fontWeight: 700, letterSpacing: "0.05em" }}>
               METADATA · LANGUAGES · README
             </div>
           </div>
@@ -38,7 +38,7 @@ export function HowRepoOSHelps() {
                 Filter real GitHub issues to isolate candidate tasks, inspect labels, gauge comment activity, and identify realistic opportunities suitable for new contributors.
               </p>
             </div>
-            <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border)", fontSize: 12, color: "var(--accent-blue-light)", fontWeight: 700, letterSpacing: "0.05em" }}>
+            <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border)", fontSize: 12, color: "var(--accent-cyan)", fontWeight: 700, letterSpacing: "0.05em" }}>
               ISSUE TRIAGE · LABELS · COMMUNITY
             </div>
           </div>
@@ -52,7 +52,7 @@ export function HowRepoOSHelps() {
                 Generate personalized contribution missions matched to your language skills, experience level, and available time—grounded in verified file paths and real issue evidence.
               </p>
             </div>
-            <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border)", fontSize: 12, color: "var(--accent-blue-light)", fontWeight: 700, letterSpacing: "0.05em" }}>
+            <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--border)", fontSize: 12, color: "var(--accent-cyan)", fontWeight: 700, letterSpacing: "0.05em" }}>
               VERIFIED MISSIONS · FIRST STEPS
             </div>
           </div>

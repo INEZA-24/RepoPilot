@@ -1,6 +1,6 @@
 :root {
   color-scheme: dark;
-  /* Developer Midnight Slate & Electric Sapphire (Matches the Blue Logo) */
+  /* Developer Midnight Slate & Electric Cyan (#00FFFF) Palette */
   --bg: #090D16;
   --bg-elevated: #0F172A;
   --bg-subtle: #1E293B;
@@ -8,11 +8,12 @@
   --paper-text: #090D16;
   --neutral-surface: #E2E8F0;
   
-  /* Primary & Accent Blue */
-  --accent-blue: #2563EB;
-  --accent-blue-hover: #3B82F6;
-  --accent-blue-light: #60A5FA;
-  --accent-cyan: #38BDF8;
+  /* Primary & Accent Cyan/Turquoise (#00CDDB) */
+  --accent-cyan: #00CDDB;
+  --accent-cyan-hover: #1AE2F0;
+  --accent-cyan-dim: #00B4C0;
+  --accent-cyan-subtle: rgba(0, 205, 219, 0.12);
+  --accent-cyan-border: rgba(0, 205, 219, 0.35);
   
   /* Borders */
   --border: #1E293B;
@@ -115,8 +116,8 @@ button, input, select, textarea {
 .brand-icon-box {
   width: 28px;
   height: 28px;
-  background-color: var(--accent-blue);
-  color: #FFFFFF;
+  background-color: var(--accent-cyan);
+  color: #090D16;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -140,7 +141,7 @@ button, input, select, textarea {
 }
 
 .nav-link:hover {
-  color: var(--accent-blue-light);
+  color: var(--accent-cyan);
 }
 
 /* Buttons */
@@ -155,21 +156,23 @@ button, input, select, textarea {
   letter-spacing: -0.01em;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   white-space: nowrap;
   text-decoration: none;
 }
 
 .btn-primary {
-  background-color: var(--accent-blue) !important;
-  color: #FFFFFF !important;
-  border-color: var(--accent-blue) !important;
+  background-color: var(--accent-cyan) !important;
+  color: #090D16 !important;
+  font-weight: 700 !important;
+  border-color: var(--accent-cyan) !important;
 }
 
 .btn-primary:hover {
-  background-color: var(--accent-blue-hover) !important;
-  border-color: var(--accent-blue-hover) !important;
-  color: #FFFFFF !important;
+  background-color: var(--accent-cyan-hover) !important;
+  border-color: var(--accent-cyan-hover) !important;
+  color: #090D16 !important;
+  box-shadow: 0 0 16px rgba(0, 205, 219, 0.35);
 }
 
 .btn-secondary {
@@ -180,19 +183,21 @@ button, input, select, textarea {
 
 .btn-secondary:hover {
   background-color: var(--bg-subtle) !important;
-  border-color: var(--accent-blue-light) !important;
+  border-color: var(--accent-cyan) !important;
   color: #FFFFFF !important;
 }
 
 .btn-accent {
-  background-color: var(--accent-blue);
-  color: #FFFFFF;
-  border-color: var(--accent-blue);
+  background-color: var(--accent-cyan);
+  color: #090D16;
+  font-weight: 700;
+  border-color: var(--accent-cyan);
 }
 
 .btn-accent:hover {
-  background-color: var(--accent-blue-hover);
-  border-color: var(--accent-blue-hover);
+  background-color: var(--accent-cyan-hover);
+  border-color: var(--accent-cyan-hover);
+  box-shadow: 0 0 16px rgba(0, 205, 219, 0.35);
 }
 
 .btn-ghost {
@@ -219,7 +224,7 @@ button, input, select, textarea {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent-blue-light);
+  color: var(--accent-cyan);
   margin-bottom: 16px;
 }
 
@@ -467,7 +472,7 @@ button, input, select, textarea {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--accent-blue-light);
+  color: var(--accent-cyan);
   margin-bottom: 28px;
 }
 
@@ -513,7 +518,7 @@ button, input, select, textarea {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-blue-light);
+  color: var(--accent-cyan);
   margin-bottom: 12px;
 }
 
@@ -554,14 +559,14 @@ button, input, select, textarea {
   padding: 28px;
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-strong);
-  border-top: 3px solid var(--accent-blue);
+  border-top: 3px solid var(--accent-cyan);
 }
 
 .flow-index {
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--accent-blue-light);
+  color: var(--accent-cyan);
   margin-bottom: 12px;
 }
 
@@ -623,7 +628,7 @@ button, input, select, textarea {
 }
 
 .footer-links a:hover {
-  color: var(--accent-blue-light);
+  color: var(--accent-cyan);
 }
 
 /* Dashboard / Analyze Page Enhancements */
@@ -676,7 +681,7 @@ button, input, select, textarea {
 }
 
 .breadcrumb a:hover {
-  color: var(--accent-blue-light);
+  color: var(--accent-cyan);
 }
 
 .dashboard-grid {

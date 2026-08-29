@@ -16,7 +16,6 @@ export function AIEntryPointsCard({ repoUrl }: { repoUrl: string }) {
   const [preferredContributionType, setPreferredContributionType] =
     useState<ContributorProfile["preferredContributionType"]>("any");
   const [skills, setSkills] = useState("");
-  const [goal, setGoal] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [analysis, setAnalysis] = useState<AIEntryPointAnalysis | null>(null);
@@ -38,7 +37,7 @@ export function AIEntryPointsCard({ repoUrl }: { repoUrl: string }) {
               .split(",")
               .map((skill) => skill.trim())
               .filter(Boolean),
-            goal: goal.trim(),
+            goal: "",
           },
         }),
       });
@@ -119,33 +118,12 @@ export function AIEntryPointsCard({ repoUrl }: { repoUrl: string }) {
         </label>
       </div>
 
-      <label className="form-field" style={{ marginTop: 16 }}>
-        <span className="field-label">Contribution goal (optional)</span>
-        <input
-          className="input-editorial-standalone"
-          value={goal}
-          onChange={(event) => setGoal(event.target.value)}
-          placeholder="For example: make my first meaningful documentation or test contribution"
-          maxLength={160}
-          id="input-goal"
-        />
-      </label>
-
-      <div className="info-panel" style={{ marginTop: 20 }}>
-        <strong style={{ color: "var(--text)", display: "block", marginBottom: 4 }}>
-          Effort estimates and schedule flexibility
-        </strong>
-        <div className="helper-text">
-          Each generated mission provides an approximate completion time so you can match tasks to your availability.
-        </div>
-      </div>
-
       <button
         className="btn btn-primary"
         onClick={generate}
         disabled={loading}
         aria-busy={loading}
-        style={{ marginTop: 20 }}
+        style={{ marginTop: 24 }}
         id="btn-generate-missions"
       >
         {loading ? (
